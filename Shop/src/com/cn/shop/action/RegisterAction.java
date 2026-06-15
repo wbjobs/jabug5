@@ -1,195 +1,139 @@
 package com.cn.shop.action;
 
-import java.util.Map;
-
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import org.apache.struts2.ServletActionContext;
 
-import com.cn.shop.common.Constants;
 import com.cn.shop.dto.UserDTO;
 import com.cn.shop.model.User;
 import com.cn.shop.service.UserService;
 import com.cn.shop.util.EmailAttachmentSender;
+import com.cn.shop.util.PendingRegistration;
 import com.cn.shop.util.ProductCode;
-import com.opensymphony.xwork2.ActionContext;
 import com.opensymphony.xwork2.ActionSupport;
 import com.opensymphony.xwork2.ModelDriven;
 
-public class RegisterAction extends ActionSupport implements ModelDriven  {
-	
-	private UserDTO userDTO = new UserDTO( );
-	
-	private User user = new User( );
-	
-	private UserService userService;
-	
-	//获的session
-	private Map<String, Object> session;
-	
+public class RegisterAction extends ActionSupport implements ModelDriven {
 
-	
-	//邮件注册
-	
-	private EmailAttachmentSender emailSender = new EmailAttachmentSender( );
-	
-	private String username;
-	
-	//动态验证码
-	
-	private HttpServletRequest request;
-	
-	private HttpServletResponse response;
-	
-	
-	
-	
-	//用户注册
-	
-	
-	public String userRegister( )
-	{
-		
-		session = (Map)ActionContext.getContext().getSession();
-		
-		//修改bug 修改session获得不稳定性 
-		
-		/*String rand = ""; 
-				
-		rand = (String) request.getSession().getAttribute("rand");
-		
-		if( rand == null )
-		{
-			rand =" ";
+	// how long the email confirmation link stays valid
+	private static final long TOKEN_TTL_MILLIS = 30 * 60 * 1000L;
+
+	private UserDTO userDTO = new UserDTO();
+
+	private UserService userService;
+
+	private EmailAttachmentSender emailSender = new EmailAttachmentSender();
+
+	/*
+	 * Step 1: the visitor submits the registration form.
+	 *
+	 * We validate the captcha, the passwords and the required fields, then make
+	 * sure the account does not already exist. Nothing is written to the user
+	 * table yet: the pending user is held under a one time token and a
+	 * confirmation link carrying that token is emailed. The token lives in
+	 * application scope (not the HTTP session), so the link can be completed
+	 * later from any browser even after this session has expired.
+	 */
+	public String userRegister() {
+
+		HttpServletRequest request = ServletActionContext.getRequest();
+		HttpSession httpSession = request.getSession();
+
+		String rand = (String) httpSession.getAttribute("rand");
+
+		// captcha must match the value generated for this session
+		if (rand == null || userDTO.getRand() == null || !rand.equals(userDTO.getRand())) {
+			addActionError("Verification code is incorrect or has expired. Please try again.");
+			return "reset";
 		}
-		
-		System.out.println("验证码"+ rand);
-		
-		
-		
-		
-		String ret = "";
-		
-		int p1 = 0+ userDTO.getPassword1();
-		
-		int p2 = 0+  userDTO.getPassword2();
-		
-		if(( p1 != p2 ) || ( p1 == 0 )  )
-		{
-			ret = "reset"; //重新进入注册页面
+
+		// password must be entered and the two fields must match
+		if (userDTO.getPassword1() == 0) {
+			addActionError("Please enter a password.");
+			return "reset";
 		}
-		//else if( (!userDTO.getRand().equals(rand ) ) || userDTO.getRand() == null  )
-		
-		
-		//bug 
-		
-		else if( ( !rand.equals(userDTO.getRand() )  ) ||  userDTO.getRand() == null  )
-		{
-			ret = "reset"; //重新进入注册页面
-		}*/
-		
-		
-				//session 一直有bug 注意 2014.8.30
-		
-				String rand = (String) request.getSession().getAttribute("rand");
-				
-				System.out.println("验证码"+ rand);
-				
-					
-				String ret = "";
-				
-				if(( userDTO.getPassword1() != userDTO.getPassword2() )  )
-				{
-					ret = "reset"; //重新进入注册页面
-				}
-				//else if( (!userDTO.getRand().equals(rand ) ) || userDTO.getRand() == null  )
-				
-				//修改bug 2014.8.29
-				else if( (!rand.equals(userDTO.getRand())) || userDTO.getRand() == null )
-				{
-					ret = "reset"; //重新进入注册页面
-				}
-				else if( ( !rand.equals(userDTO.getRand() )  ) ||  userDTO.getRand() == null  )
-				{
-					ret = "reset"; //重新进入注册页面
-				}
-			
-		
-		else if( ( userDTO.getEmail() != null ) && ( userDTO.getName() !=null )  ) 
-		{
-			
-			user.set(userDTO);
-			
-			session.put(user.getName(),  user );
-			
-		
-			
-			//发送邮件
-			
-			emailSender.send(user.getEmail(), user.getName() );
-			
-			ret ="verify"; //登录邮箱验证
-						
-			
+		if (userDTO.getPassword1() != userDTO.getPassword2()) {
+			addActionError("The two passwords do not match.");
+			return "reset";
 		}
-		else
-		{
-			ret = "reset"; //重新进入注册页面
+
+		// username and email are required
+		String name = userDTO.getName();
+		String email = userDTO.getEmail();
+		if (name == null || name.trim().length() == 0 || email == null || email.trim().length() == 0) {
+			addActionError("Please fill in both the username and the email address.");
+			return "reset";
 		}
-		
-						
-		return ret;
-		
-		
-		
-		
+
+		// reject duplicates up front; only confirmed users are ever persisted
+		if (userService.findByName(name) != null) {
+			addActionError("This username is already registered.");
+			return "reset";
+		}
+		if (userService.findByEmail(email) != null) {
+			addActionError("This email address is already registered.");
+			return "reset";
+		}
+
+		// hold the pending user under a one time token (not in the session)
+		User pending = new User();
+		pending.set(userDTO);
+
+		String token = PendingRegistration.put(pending, TOKEN_TTL_MILLIS);
+
+		// email the confirmation link; it works from any browser or session
+		emailSender.send(pending.getEmail(), token);
+
+		return "verify";
 	}
-	
-	public String usersave( )
-	{
-		
-		session = (Map)ActionContext.getContext().getSession();
-		
-		
-		User u = (User) session.get( username );
-		
-	
-		
-		
-		System.out.println( username + u.getEmail() );
-		
-		
-		
-		userService.add(u);
-		
+
+	/*
+	 * Step 2: the visitor clicks the link in the confirmation email.
+	 *
+	 * The token comes straight from the request parameter, so this works in a
+	 * brand new session. If the token is unknown, already used or expired we
+	 * return the visitor to the registration page with a message instead of
+	 * failing. The duplicate check is repeated right before the real insert so
+	 * that this is the only point at which a row is written to the user table.
+	 */
+	public String usersave() {
+
+		String code = ServletActionContext.getRequest().getParameter("code");
+
+		User pending = PendingRegistration.take(code);
+
+		if (pending == null) {
+			addActionError("This confirmation link is invalid or has expired. Please register again.");
+			return "reset";
+		}
+
+		// guard against a duplicate slipping in during the confirmation window
+		if (userService.findByName(pending.getName()) != null
+				|| userService.findByEmail(pending.getEmail()) != null) {
+			addActionError("This account has already been registered. Please log in.");
+			return "reset";
+		}
+
+		userService.add(pending);
+
 		return "save";
-		
-		
-		
 	}
-	
-	public void  code( )
-	{
-		request = ServletActionContext.getRequest();
-		
-		response = ServletActionContext.getResponse();
-		
+
+	public void code() {
+		HttpServletRequest request = ServletActionContext.getRequest();
+
+		HttpServletResponse response = ServletActionContext.getResponse();
+
 		ProductCode.productCode(request, response);
-		
-		
 	}
-	
 
 	@Override
 	public Object getModel() {
-		// TODO Auto-generated method stub
 		return userDTO;
 	}
 
-	
-	
 	public UserService getUserService() {
 		return userService;
 	}
@@ -197,19 +141,5 @@ public class RegisterAction extends ActionSupport implements ModelDriven  {
 	public void setUserService(UserService userService) {
 		this.userService = userService;
 	}
-
-	public String getUsername() {
-		return username;
-	}
-
-	public void setUsername(String username) {
-		this.username = username;
-	}
-	
-	
-	
-	
-	
-	
 
 }

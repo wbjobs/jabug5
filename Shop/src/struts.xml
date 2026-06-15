@@ -160,6 +160,9 @@
         	</action>
         	
         	<action name="user_save" class="registerAction" method="usersave">
+            <result name="reset">
+              	/userregister.jsp
+            </result>
             <result name="save">
               	/login.jsp
             </result>
