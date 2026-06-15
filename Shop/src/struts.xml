@@ -178,8 +178,10 @@
             <result name="success">
               	/findlist.jsp
             </result>
-                  
-                   
+            <result name="restart">
+              	/find.jsp
+            </result>
+
         	</action>
         	
         	

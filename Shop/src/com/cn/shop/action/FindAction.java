@@ -18,17 +18,17 @@ import com.opensymphony.xwork2.ActionSupport;
 
 public class FindAction  extends ActionSupport {
 	
-	//ÉÌÆ·service IOC
+	//ï¿½ï¿½Æ·service IOC
 	private ProductService productService;
 	
-	//ËÑË÷¹Ø¼ü×Ö
+	//ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½
 	private String keyword;
 	
-	//ËÑË÷½á¹ûÉÏÆªÁ´±í
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æªï¿½ï¿½ï¿½ï¿½
 	
 	private List< Product > findlist;
 	
-	//ËÑË÷·ÖÒ³
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò³
 	
 	private int page;
 	 
@@ -100,33 +100,33 @@ public class FindAction  extends ActionSupport {
 
 
 
-	//ÉÌÆ·µÄËÑË÷
+	//ï¿½ï¿½Æ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	public String findproduct( )
 	{
-			if( keyword == null )
+			if( keyword == null || keyword.trim().isEmpty() )
 			{
 				return "restart";
 			}
 		
-			System.out.println("¹Ø¼ü×Ö"+keyword);
+			System.out.println("ï¿½Ø¼ï¿½ï¿½ï¿½"+keyword);
 		
-				//·Ö´ÊÁ´±í
+				//ï¿½Ö´ï¿½ï¿½ï¿½ï¿½ï¿½
 				List<String> keylist = new ArrayList<String>();
 				
-				//¹ýÂËÆ÷ÅäÖÃÎÄ¼þµÄfiltermap
+				//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½filtermap
 				
 				 Map<String,String > filtermap = new HashMap<String ,String >( );
 				
 				
-				//ÌáÈ¡¹Ø¼ü×ÖµÄkeymap
+				//ï¿½ï¿½È¡ï¿½Ø¼ï¿½ï¿½Öµï¿½keymap
 				 
 				 Map<String , String > keymap = new HashMap<String, String >( );
 				 
-				 //¹Ø¼ü×Ö
+				 //ï¿½Ø¼ï¿½ï¿½ï¿½
 				 
 				 String word = null;
 				 
-				 //ÅäÖÃÎÄ¼þµØÖ·
+				 //ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½Ö·
 				 
 				 String url  = ServletActionContext.getServletContext().getRealPath("/WEB-INF/classes/filter.dic") ;  
 						 
@@ -138,7 +138,7 @@ public class FindAction  extends ActionSupport {
 				 
 				 try {
 					 
-					 //1¡¢½øÐÐ·Ö´Ê
+					 //1ï¿½ï¿½ï¿½ï¿½ï¿½Ð·Ö´ï¿½
 					 FenciUtil.fenci(keyword, keylist  );
 					
 					for( int i = 0 ; i < keylist.size() ; i++ )
@@ -153,7 +153,7 @@ public class FindAction  extends ActionSupport {
 				}
 				
 				
-				//2¡¢¶Á¹ýÂËÆ÷ÅäÖÃÎÄ¼þ Ö¸¶¨ÅäÖÃÎÄ¼þurl
+				//2ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½url
 				 
 				 WordFilter.readType(filtermap , url   );
 				 
@@ -163,14 +163,14 @@ public class FindAction  extends ActionSupport {
 					 System.out.println("key" + key + "value" + filtermap.get(key));
 				 }
 				 
-				 //3¡¢ÌáÈ¡¹Ø¼ü×Ö
+				 //3ï¿½ï¿½ï¿½ï¿½È¡ï¿½Ø¼ï¿½ï¿½ï¿½
 				 
 				 for( int i = 0 ; i < keylist.size(); i++ )
 				 {
-					 //»ñÈ¡¹Ø¼ü×Ö
+					 //ï¿½ï¿½È¡ï¿½Ø¼ï¿½ï¿½ï¿½
 					 word = keylist.get(i);
 					 
-					 //ÌáÈ¡¹Ø¼ü×Ö
+					 //ï¿½ï¿½È¡ï¿½Ø¼ï¿½ï¿½ï¿½
 					 
 					 WordFilter.filterword(word, filtermap, keymap);
 					 
@@ -178,7 +178,7 @@ public class FindAction  extends ActionSupport {
 					 
 				 }
 				 
-				 //×îºó²é¿´ keymap
+				 //ï¿½ï¿½ï¿½é¿´ keymap
 				 
 				 System.out.println("=====================");
 				 
@@ -206,14 +206,16 @@ public class FindAction  extends ActionSupport {
 					
 					findlist = this.productService.find(keymap, pageNo, pageSize);
 					
-					//Óëlist.jspÒ³ÃæpageºÍ  maxpage  ÖØ¸´µ¼ÖÂ»»ÂÒ  bug
+					//ï¿½ï¿½list.jspÒ³ï¿½ï¿½pageï¿½ï¿½  maxpage  ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½Â»ï¿½ï¿½ï¿½  bug
 					
 					request.setAttribute("fpage", pageNo);
-					
+
 					request.setAttribute("fmaxpage", maxpage);
+
+					request.setAttribute("fkeyword", keyword);
 		
 		
-					System.out.println( "´óÐ¡" + findlist.size() );
+					System.out.println( "ï¿½ï¿½Ð¡" + findlist.size() );
 		
 		
 		

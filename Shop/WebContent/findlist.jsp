@@ -83,19 +83,19 @@
 					
 				<s:if test="#page==1">首页</s:if>
 	
-				<s:if test="#page>1 "><a href="<%=context %>/from/find?page=1"> 首页</a></s:if>
+				<s:if test="#page>1 "><a href="<%=context %>/from/find?page=1&keyword=<s:property value="#request['fkeyword']"/>"> 首页</a></s:if>
 					
 				<s:if test="#page == 1 ">上一页</s:if>
 					
-				<s:if test="#page>1 "><a href="<%=context %>/from/find?page=${page-1}"> 上一页</a></s:if>
+				<s:if test="#page>1 "><a href="<%=context %>/from/find?page=${page-1}&keyword=<s:property value="#request['fkeyword']"/>"> 上一页</a></s:if>
 					
 				<s:if test="#page ==#maxpage">下一页</s:if>
 					
-				<s:if test="#page< #maxpage "><a href="<%=context %>/from/find?page=${page + 1}"> 下一页</a></s:if>
+				<s:if test="#page< #maxpage "><a href="<%=context %>/from/find?page=${page + 1}&keyword=<s:property value="#request['fkeyword']"/>"> 下一页</a></s:if>
 					
 				<s:if test="#page == #maxpage">末页</s:if>
 					
-				<s:if test="#page< #maxpage  "><a href="<%=context %>/from/find?page=${maxpage}">末页</a></s:if>
+				<s:if test="#page< #maxpage  "><a href="<%=context %>/from/find?page=${maxpage}&keyword=<s:property value="#request['fkeyword']"/>">末页</a></s:if>
 					
 						
 			
