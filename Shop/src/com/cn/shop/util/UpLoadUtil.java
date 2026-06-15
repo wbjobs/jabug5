@@ -13,70 +13,65 @@ import java.util.List;
 import org.apache.struts2.ServletActionContext;
 
 public class UpLoadUtil {
-	
-	private static final int BUFFER_SIZE = 16 * 1024;  
-	
-	 private static void copy(File src, File dst) {  
-	      try {  
-	    	  		InputStream in = null;  
-	    	  		OutputStream out = null;  
-	    	  		try {  
-	    	  			in = new BufferedInputStream(new FileInputStream(src),  
-	    	  					BUFFER_SIZE);  
-	    	  			out = new BufferedOutputStream(new FileOutputStream(dst),  
-	    	  					BUFFER_SIZE);  
-	    	  			byte[] buffer = new byte[BUFFER_SIZE];  
-	    	  			while (in.read(buffer) > 0) {  
-	    	  				out.write(buffer);  
-	    	  			}  
-	    	  		} finally {  
-	               if (null != in) {  
-	                 in.close();  
-	               }  
-	                if (null != out) {  
-	                    out.close();  
-	                }  
-	           }  
-	       } catch (Exception e) {  
-          e.printStackTrace();  
-          
-	       }  
-	    }  
 
-  private static String getExtention(String fileName) {  
-	        int pos = fileName.lastIndexOf(".");  
-	       return fileName.substring(pos);  
-	    }  
-  
- 
-     public static String upload( File src ) {  
-          if (src  == null)  
-              return ""; 
-          
+	private static final int BUFFER_SIZE = 16 * 1024;
+
+	 private static void copy(File src, File dst) {
+	      try {
+	    	  		InputStream in = null;
+	    	  		OutputStream out = null;
+	    	  		try {
+	    	  			in = new BufferedInputStream(new FileInputStream(src),
+	    	  					BUFFER_SIZE);
+	    	  			out = new BufferedOutputStream(new FileOutputStream(dst),
+	    	  					BUFFER_SIZE);
+	    	  			byte[] buffer = new byte[BUFFER_SIZE];
+	    	  			int bytesRead;
+	    	  			while ((bytesRead = in.read(buffer)) > 0) {
+	    	  				out.write(buffer, 0, bytesRead);
+	    	  			}
+	    	  		} finally {
+	               if (null != in) {
+	                 in.close();
+	               }
+	                if (null != out) {
+	                    out.close();
+	                }
+	           }
+	       } catch (Exception e) {
+          e.printStackTrace();
+
+	       }
+	    }
+
+  private static String getExtention(String fileName) {
+	        int pos = fileName.lastIndexOf(".");
+	       return fileName.substring(pos);
+	    }
+
+
+     public static String upload( File src ) {
+          if (src  == null || src.length() == 0)
+              return "";
+
           String tempName = new Date().getTime() +  getExtention( src.getName() );
-          
-          
-          File imageFile = new File(ServletActionContext.getServletContext()  //得到图片保存的位置(根据root来得到图片保存的路径在tomcat下的该工程里)  
-        
-                      .getRealPath("UploadImages")     
-                      + "/" + tempName );   
-              
+
+
+          File imageFile = new File(ServletActionContext.getServletContext()
+
+                      .getRealPath("UploadImages")
+                      + "/" + tempName );
+
           System.out.println(imageFile.getAbsolutePath()  );
-          
-          copy( src , imageFile);  //把图片写入到上面设置的路径里  
-          
-          //2014.9.2 返回文件名
- 
-         // return  imageFile.getAbsolutePath() ;  
-          
-          //修改客户端显示图片bug 使用相对地址  直接返回文件名 mysql存储的文件名
-          
+
+          copy( src , imageFile);
+
           return tempName ;
-          
-          
-      }  
-    
-   
- 
+
+
+      }
+
+
+
 
 }
