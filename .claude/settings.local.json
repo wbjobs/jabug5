@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xxd \"Shop/src/com/cn/shop/dao/BaseDAOImpl.java\")",
+      "Bash(python:*)"
+    ]
+  }
+}

@@ -167,29 +167,35 @@ public class ProductAction  extends ActionSupport  implements ModelDriven {
 	
 	
 	//ÉÌÆ·ä¯ÀÀ 2014.8.29
+	// page normalization
 	public String productlist( )
 	{
 		this.request = ServletActionContext.getRequest();
-		
+
 		int maxpage = this.productService.maxSize();
-		
-		int pageNo  =1;
-		
+
+		int pageNo  = 1;
+
 		int pageSize = 5;
-		
-		if( page >  0 )
-		{
+
+		// page clamp to [1, maxpage]
+		if (page > 0) {
 			pageNo = page;
 		}
-		
-		
-		productlist = this.productService.getByPage(pageNo , pageSize );
-		
+		if (maxpage < 1) {
+			maxpage = 1;
+		}
+		if (pageNo > maxpage) {
+			pageNo = maxpage;
+		}
+
+		productlist = this.productService.getByPage(pageNo, pageSize);
+
 		request.setAttribute("page", pageNo);
-		
+
 		request.setAttribute("maxpage", maxpage);
-		
-		return"list";
+
+		return "list";
 	}
 	
 	//ÐÞ¸Á

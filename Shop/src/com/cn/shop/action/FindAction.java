@@ -192,25 +192,27 @@ public class FindAction  extends ActionSupport {
 
 				 this.request = ServletActionContext.getRequest();
 					
-					int maxpage = this.productService.findnum(keymap);
-					
-					int pageNo  =1;
-					
-					int pageSize = 5;
-					
-					if( page >  0 )
-					{
-						pageNo = page;
-					}
-					
-					
-					findlist = this.productService.find(keymap, pageNo, pageSize);
-					
-					//与list.jsp页面page和  maxpage  重复导致换乱  bug
-					
-					request.setAttribute("fpage", pageNo);
-					
-					request.setAttribute("fmaxpage", maxpage);
+						int maxpage = this.productService.findnum(keymap);
+
+						int pageNo  = 1;
+
+						int pageSize = 5;
+
+						if (page > 0) {
+							pageNo = page;
+						}
+						if (maxpage < 1) {
+							maxpage = 1;
+						}
+						if (pageNo > maxpage) {
+							pageNo = maxpage;
+						}
+
+						findlist = this.productService.find(keymap, pageNo, pageSize);
+
+						request.setAttribute("fpage", pageNo);
+
+						request.setAttribute("fmaxpage", maxpage);
 		
 		
 					System.out.println( "大小" + findlist.size() );

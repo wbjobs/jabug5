@@ -19,13 +19,13 @@ import com.opensymphony.xwork2.ActionSupport;
 
 public class ListAction extends ActionSupport {
 	
-	//ÉÌÆ·service IOC
+	//ï¿½ï¿½Æ·service IOC
 	private ProductService productService;
 	
-	//ÉÌÆ·Á´±í
+	//ï¿½ï¿½Æ·ï¿½ï¿½ï¿½ï¿½
 	private List< Product > productlist;
 	
-	//»ñµÄÉÌÆ·ID
+	//ï¿½ï¿½ï¿½ï¿½ï¿½Æ·ID
 	private Long productId;
 	
 	private UserService userService;
@@ -38,9 +38,9 @@ public class ListAction extends ActionSupport {
 	
 	 private ServletContext application;
 	 
-	 //ÏÔÊ¾Í¼Æ¬ 2014.8.28
+	 //ï¿½ï¿½Ê¾Í¼Æ¬ 2014.8.28
 	 
-	 //´«ÊäÊ±ËõĞ¡Í¼Æ¬´óĞ¡
+	 //ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½Ğ¡Í¼Æ¬ï¿½ï¿½Ğ¡
 	 
 /*	private  String imageUrl;
 
@@ -53,15 +53,15 @@ public class ListAction extends ActionSupport {
 		this.imageUrl = imageUrl;
 	}
 */
-	 //Ìí¼Ó·ÖÒ³ 
+	 //ï¿½ï¿½ï¿½Ó·ï¿½Ò³ 
 	 
 	 private int page;
 	 
 	 private int maxpage;
 	 
-	 // type²ÎÊı Çø±ğ list.jsp ºÍfindlist.jspÒ³Ãæ 2014.8.31
+	 // typeï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ list.jsp ï¿½ï¿½findlist.jspÒ³ï¿½ï¿½ 2014.8.31
 	 
-	 /*Í¨¹ıtype == 1 À´Çø±ğ list.jsp ºÍfindlist.jspÒ³Ãæ, type== 1,Ìøµ½findlist.jspÒ³Ãæ*/
+	 /*Í¨ï¿½ï¿½type == 1 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ list.jsp ï¿½ï¿½findlist.jspÒ³ï¿½ï¿½, type== 1,ï¿½ï¿½ï¿½ï¿½findlist.jspÒ³ï¿½ï¿½*/
 	 
 	 private int type;
 	 
@@ -75,7 +75,7 @@ public class ListAction extends ActionSupport {
 		this.type = type;
 	}
 
-	// page maxpage ·ÅÈërequest 
+	// page maxpage ï¿½ï¿½ï¿½ï¿½request 
 	public int getPage() {
 		return page;
 	}
@@ -126,31 +126,37 @@ public class ListAction extends ActionSupport {
 		return"list";
 	}*/
 	
-	//Ìí¼Ó·ÖÒ³ÏÔÊ¾2014.8.19
+	//ï¿½ï¿½ï¿½Ó·ï¿½Ò³ï¿½ï¿½Ê¾2014.8.19
 	
 	public String list( )
 	{
 		this.request = ServletActionContext.getRequest();
-		
+
 		int maxpage = this.productService.maxSize();
-		
-		int pageNo  =1;
-		
+
+		int pageNo  = 1;
+
 		int pageSize = 5;
-		
-		if( page >  0 )
-		{
+
+		// é¡µç ç»Ÿä¸€æ”¶å£ï¼šé’³ä½åˆ° [1, maxpage]ï¼Œé˜²æ­¢ URL æ‰‹æ”¹æˆ–æ•°æ®å‡å°‘å¯¼è‡´è¶Šç•Œ
+		if (page > 0) {
 			pageNo = page;
 		}
-		
-		
-		productlist = this.productService.getByPage(pageNo , pageSize );
-		
+		if (maxpage < 1) {
+			maxpage = 1;
+		}
+		if (pageNo > maxpage) {
+			pageNo = maxpage;
+		}
+
+		productlist = this.productService.getByPage(pageNo, pageSize);
+
+		// å›ä¼ ç»™ JSP çš„é¡µç å°±æ˜¯å®é™…ä½¿ç”¨çš„é¡µç ï¼Œä¸ä¼šå‡ºç°"æ˜¾ç¤ºç¬¬99é¡µä½†æ•°æ®ä¸ºç©º"
 		request.setAttribute("page", pageNo);
-		
+
 		request.setAttribute("maxpage", maxpage);
-		
-		return"list";
+
+		return "list";
 	}
 	
 		
@@ -187,14 +193,14 @@ public class ListAction extends ActionSupport {
 		{
 			ret ="find";
 			
-			//2014¡£8.31 bug  »ñÈ¡typeºó×¢Òâ»Ö¸´
+			//2014ï¿½ï¿½8.31 bug  ï¿½ï¿½È¡typeï¿½ï¿½×¢ï¿½ï¿½Ö¸ï¿½
 			
 			type = 0;
 		}
 		
 		return ret;
 	}
-	//´«ÊäÊ±ËõĞ¡Í¼Æ¬´óĞ¡
+	//ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½Ğ¡Í¼Æ¬ï¿½ï¿½Ğ¡
 	
 	/*public void showImage( )
 	{

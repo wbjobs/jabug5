@@ -8,13 +8,12 @@ import org.apache.log4j.Logger;
 import org.springframework.orm.hibernate3.HibernateTemplate;
 
 public class BaseDAOImpl implements BaseDAO  {
-	
+
 	private HibernateTemplate hibernateTemplate;
-	
-	// ¶¨ÒåÒ»¸öLogger£¬±ãÓÚËü¼°Æä×ÓÀà¼ÆÈëÈÕÖ¾ÓÃ
+
 	protected Logger logger = Logger.getLogger(this.getClass());
-	
-	
+
+
 
 	public HibernateTemplate getHibernateTemplate() {
 		return hibernateTemplate;
@@ -26,116 +25,84 @@ public class BaseDAOImpl implements BaseDAO  {
 
 	@Override
 	public <T> void saveEntity(T entity) {
-		// TODO Auto-generated method stub
-		
 		this.hibernateTemplate.saveOrUpdate(entity);
-		
 	}
 
 	@Override
 	public <T> void deleteEntity(T entity) {
-		// TODO Auto-generated method stub
-		
 		this.hibernateTemplate.delete(entity);
-		
-		
 	}
 
-	
+
 
 	@Override
 	public <T> void updateEntity(T entity) {
-		// TODO Auto-generated method stub
-		
 		this.hibernateTemplate.saveOrUpdate(entity);
-		
-	
-		
-		
 	}
 
 	@Override
 	public <T> List<T> getAllEntity( String  entityName) {
-		// TODO Auto-generated method stub
-		
 		return (List<T>)this.hibernateTemplate.find("from" +  " "+ entityName );
-		
-		//return (List<T>)this.hibernateTemplate.find("from Product");
 	}
 
 	@Override
 	public <T> T getEntityById(Class<T> entityClass, Serializable id) {
-		// TODO Auto-generated method stub
 		return (T) this.hibernateTemplate.get(entityClass, id);
 	}
-	
+
 	@Override
 	public <T> void deleteEntityById(Class<T> entityClass, Serializable id) {
-		// TODO Auto-generated method stub
-		
 		this.hibernateTemplate.delete( this.getEntityById(entityClass, id) );
-		
 	}
-	
-	//2014.8.29 Ìí¼ÓÉÌÆ··ÖÒ³¹¦ÄÜ
 
+	// 2014.8.29 åˆ†é¡µæŸ¥è¯¢
 	@Override
 	public <T> List<T> getbyPage(String hql, int pageNo, int pageSize ,int real ) {
-		// TODO Auto-generated method stub
-		
+
 		List<T> list = new ArrayList<T>();
-		
-		int begin =  (pageNo-1 )*pageSize;
-		
-		int end =  (pageNo )*pageSize;
-		
-		//·ÖÒ³ÏÔÊ¾¿ÉÄÜ´æÔÚbug
-		
-		/*if( real < 5 )
-		{
-			end =real;
+
+		// æ— æ•°æ®ç›´æ¥è¿”å›ç©ºåˆ—è¡¨ï¼Œé¿å…åç»­ subList è¶Šç•Œ
+		if (real <= 0) {
+			return list;
 		}
-		else
-		{
-			if(real < end )
-			{
-				//end = real -1;
-				
-				end = real;
-			}
-			
-		}*/
-		
-		//bug ĞŞ¸ÄÏÔÊ¾bug
-		if( end > real )
-		{
+
+		int begin = (pageNo - 1) * pageSize;
+		int end   = pageNo * pageSize;
+
+		// é¡µç è¿‡å°ï¼ˆpageNo <= 0 å¯¼è‡´ begin < 0ï¼‰ï¼Œå›é€€åˆ°ç¬¬ä¸€é¡µ
+		if (begin < 0) {
+			begin = 0;
+		}
+
+		// é¡µç è¿‡å¤§ï¼ˆbegin å·²è¶…å‡ºæ•°æ®èŒƒå›´ï¼‰ï¼Œå›é€€åˆ°æœ€åä¸€é¡µçš„èµ·å§‹ä½ç½®
+		if (begin >= real) {
+			begin = ((real - 1) / pageSize) * pageSize;
+		}
+
+		// ç»“æŸä½ç½®ä¸èƒ½è¶…è¿‡æ€»è®°å½•æ•°
+		if (end > real) {
 			end = real;
 		}
-		
-		
-		
-		
-		
-		list = this.hibernateTemplate.find(hql).subList( begin , end );
-		
+
+		// æœ€ç»ˆå®‰å…¨æ£€æŸ¥ï¼Œæ­£å¸¸æƒ…å†µä¸‹ä¸ä¼šèµ°åˆ°è¿™é‡Œ
+		if (begin >= end) {
+			return list;
+		}
+
+		list = this.hibernateTemplate.find(hql).subList(begin, end);
+
 		return list;
-		
 
 	}
 
-	//Êµ¼ÊÒ³Âë
+	// å®é™…é¡µæ•°
 	@Override
 	public <T> int realPage(String hql) {
-		// TODO Auto-generated method stub
-		
+
 		int count = 0;
-		
-		
-		
+
 		count = this.hibernateTemplate.find(hql).size();
-		
-		
-		
+
 		return count;
 	}
 
