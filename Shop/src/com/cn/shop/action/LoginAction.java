@@ -84,6 +84,9 @@ public class LoginAction  extends ActionSupport {
 		}
 		else
 		{
+			// clear any leftover cart so a freshly logged-in account does not inherit it
+			this.session.removeAttribute(Constants.SESSION_CART);
+
 			this.session.setAttribute(Constants.SESSION_USER, user );
 			
 			//判断是否为管理员，若是跳到后台

@@ -28,9 +28,15 @@ public class LoginOutAction extends ActionSupport {
 		
 		User user = (User) this.session.getAttribute(Constants.SESSION_USER);
 		
-		System.out.println( user.getName() );
+		if( user != null )
+		{
+			System.out.println( user.getName() );
+		}
 		 
 		this.session.removeAttribute(Constants.SESSION_USER );
+
+		// also clear the cart so it is not shared with the next account on this session
+		this.session.removeAttribute(Constants.SESSION_CART );
 		
 		return "out";
 		
