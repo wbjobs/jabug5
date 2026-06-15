@@ -13,6 +13,7 @@ import com.cn.shop.dto.UserDTO;
 import com.cn.shop.model.Product;
 import com.cn.shop.model.User;
 import com.cn.shop.service.ProductService;
+import com.cn.shop.util.PageUtil;
 import com.cn.shop.util.UpLoadUtil;
 import com.opensymphony.xwork2.ActionSupport;
 import com.opensymphony.xwork2.ModelDriven;
@@ -179,7 +180,7 @@ public class ProductAction  extends ActionSupport  implements ModelDriven {
 		
 		if( page >  0 )
 		{
-			pageNo = page;
+			pageNo = PageUtil.clampPage(page, maxpage);
 		}
 		
 		

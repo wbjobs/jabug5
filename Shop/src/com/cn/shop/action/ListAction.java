@@ -14,6 +14,7 @@ import com.cn.shop.model.Cart;
 import com.cn.shop.model.Product;
 import com.cn.shop.service.ProductService;
 import com.cn.shop.service.UserService;
+import com.cn.shop.util.PageUtil;
 
 import com.opensymphony.xwork2.ActionSupport;
 
@@ -140,7 +141,7 @@ public class ListAction extends ActionSupport {
 		
 		if( page >  0 )
 		{
-			pageNo = page;
+			pageNo = PageUtil.clampPage(page, maxpage);
 		}
 		
 		

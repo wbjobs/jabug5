@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.cn.shop.util.PageUtil;
 import org.apache.log4j.Logger;
 import org.springframework.orm.hibernate3.HibernateTemplate;
 
@@ -85,9 +86,11 @@ public class BaseDAOImpl implements BaseDAO  {
 		
 		List<T> list = new ArrayList<T>();
 		
-		int begin =  (pageNo-1 )*pageSize;
+		int safePage = PageUtil.clampPage(pageNo, PageUtil.maxPage(real, pageSize));
 		
-		int end =  (pageNo )*pageSize;
+		int begin =  (safePage-1 )*pageSize;
+		
+		int end =  (safePage )*pageSize;
 		
 		//分页显示可能存在bug
 		
@@ -115,6 +118,16 @@ public class BaseDAOImpl implements BaseDAO  {
 		
 		
 		
+		
+		if( begin < 0 )
+		{
+			begin = 0;
+		}
+		
+		if( begin > end )
+		{
+			begin = end;
+		}
 		
 		list = this.hibernateTemplate.find(hql).subList( begin , end );
 		

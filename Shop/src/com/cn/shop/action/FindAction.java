@@ -13,6 +13,7 @@ import org.apache.struts2.ServletActionContext;
 import com.cn.shop.model.Product;
 import com.cn.shop.service.ProductService;
 import com.cn.shop.util.FenciUtil;
+import com.cn.shop.util.PageUtil;
 import com.cn.shop.util.WordFilter;
 import com.opensymphony.xwork2.ActionSupport;
 
@@ -200,7 +201,7 @@ public class FindAction  extends ActionSupport {
 					
 					if( page >  0 )
 					{
-						pageNo = page;
+						pageNo = PageUtil.clampPage(page, maxpage);
 					}
 					
 					

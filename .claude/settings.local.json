@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(javac -version)",
+      "Bash(mkdir -p /tmp/pageutil_out)",
+      "Bash(javac -encoding UTF-8 -d /tmp/pageutil_out \"Shop/src/com/cn/shop/util/PageUtil.java\")",
+      "Read(//tmp/pageutil_out/com/cn/shop/**)",
+      "Bash(echo \"JAVA_HOME=$JAVA_HOME\")",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Program Files \\(x86\\)/**)",
+      "Bash(JAVAC=\"/d/developSoftWare/Java/jdk1.8.0_111/bin/javac\")",
+      "Bash(\"$JAVAC\" -version)",
+      "Bash(\"$JAVAC\" -d /tmp/pageutil_out \"Shop/src/com/cn/shop/util/PageUtil.java\")",
+      "Bash(mkdir -p /tmp/dao_out)",
+      "Bash(\"$JAVAC\" -encoding GBK -cp \"Shop/WebContent/WEB-INF/lib/*\" -sourcepath \"Shop/src\" -d /tmp/dao_out \"Shop/src/com/cn/shop/dao/BaseDAOImpl.java\")",
+      "Read(//tmp/dao_out/com/cn/shop/**)"
+    ]
+  }
+}
