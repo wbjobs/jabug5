@@ -138,15 +138,30 @@
             <result name="order">
               	/order.jsp
             </result>
+            <result name="empty" type="redirectAction">
+                <param name="actionName">cart_inedx</param>
+            </result>
             </action>
             
            <action name="cart_post" class="orderAction" method="postOrder">
-            <result name="success">
-              	/success.jsp
+            <result name="login">
+              	/login.jsp
+            </result>
+            <result name="empty" type="redirectAction">
+                <param name="actionName">cart_inedx</param>
+            </result>
+            <result name="success" type="redirectAction">
+                <param name="actionName">order_success</param>
             </result>           
                    
         	</action>
         	
+           <action name="order_success" class="orderAction" method="success">
+            <result name="show">
+              	/success.jsp
+            </result>
+        	</action>
+
         	<action name="user_register" class="registerAction" method="userRegister">
             <result name="reset">
               	/userregister.jsp

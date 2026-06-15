@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(echo JAVA_HOME=$JAVA_HOME)",
+      "Bash(command -v java)",
+      "Read(//e/claudeCoding/my-worktrees/jabug5-6/opus-bench-jabug5-6-opus-20260615-183556/$JAVA_HOME/bin/**)",
+      "Read(//c//**)"
+    ]
+  }
+}

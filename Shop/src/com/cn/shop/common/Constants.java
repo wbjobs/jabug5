@@ -3,19 +3,22 @@ package com.cn.shop.common;
 public class Constants {
 	
 	//order status
-		public static final int ORDER_STATUS_POST = 1; 			//¶©µ¥ÒÑ¾­Ìá½»
-		public static final int ORDER_STATUS_SEND = 2;			//ÒÑ·¢»õ
-		public static final int ORDER_STATUS_RECEIVE = 3;		//ÓÃ»§ÒÑ¾­ÊÕ»õ
-		public static final int ORDER_STATUS_END = 4;			//¶©µ¥½áÊø
+		public static final int ORDER_STATUS_POST = 1; 			//ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½á½»
+		public static final int ORDER_STATUS_SEND = 2;			//ï¿½Ñ·ï¿½ï¿½ï¿½
+		public static final int ORDER_STATUS_RECEIVE = 3;		//ï¿½Ã»ï¿½ï¿½Ñ¾ï¿½ï¿½Õ»ï¿½
+		public static final int ORDER_STATUS_END = 4;			//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		
 		//session attribute name
-		public static final String SESSION_CART = "cart";		//±£´æÔÚSessionÀïÃæµÄÓÃ»§
-		public static final String SESSION_USER = "user";		//±£´æÔÚSessionÀïÃæµÄ¹ºÎï³µ
+		public static final String SESSION_CART = "cart";		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Sessionï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½
+		public static final String SESSION_USER = "user";		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Sessionï¿½ï¿½ï¿½ï¿½Ä¹ï¿½ï¿½ï³µ
 		
+		//last generated order number, kept in session so the success page survives a redirect/refresh (PRG)
+		public static final String SESSION_ORDER_NUMBER = "lastOrderNum";
+
 		//request attribute name
-		public static final String REQ_PRODUCTS = "products";	//ÇëÇóÀïÃæµÄËùÓÐÉÌÆ·
-		public static final String REQ_ORDER_NUMBER = "orderNum";//ÇëÇóÀïÃæµÄ¶©µ¥ºÅ
-		public static final String REQ_ORDERS = "orders";		//ÇëÇóÀïÃæµÄËùÓÐ¶©µ¥
+		public static final String REQ_PRODUCTS = "products";	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ·
+		public static final String REQ_ORDER_NUMBER = "orderNum";//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¶ï¿½ï¿½ï¿½ï¿½ï¿½
+		public static final String REQ_ORDERS = "orders";		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½ï¿½
 
 		public static  String  OrderStatus( int status ) {
 		
@@ -26,24 +29,24 @@ public class Constants {
 		
 			case Constants.ORDER_STATUS_POST:
 			
-				text="¶©µ¥ÒÑÌá½»";
+				text="ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½á½»";
 			
 				break;
 			case Constants.ORDER_STATUS_SEND:
 			
-				text="ÒÑ·¢»õ";
+				text="ï¿½Ñ·ï¿½ï¿½ï¿½";
 			
 				break;
 			
 			case  Constants.ORDER_STATUS_RECEIVE:
 	
-				text="ÓÃ»§ÒÑÊÕ»õ";
+				text="ï¿½Ã»ï¿½ï¿½ï¿½ï¿½Õ»ï¿½";
 	
 				break;
 	
 			case  Constants.ORDER_STATUS_END:
 	
-				text="¶©µ¥Íê³É";
+				text="ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½";
 	
 				break;
 			default:
