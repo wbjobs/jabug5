@@ -37,11 +37,20 @@ public class UserDAOImpl  extends BaseDAOImpl implements UserDAO {
 	@Override
 	public void save(User user) {
 		// TODO Auto-generated method stub
-		
+
 		super.saveEntity(user);
-		
+
 	}
 
-	
+	@Override
+	public User findByName(String name) {
+		String hql = "from com.cn.shop.model.User u where u.name = ?";
+		List<User> list = this.getHibernateTemplate().find(hql, name);
+		if (list != null && list.size() > 0) {
+			return list.get(0);
+		}
+		return null;
+	}
+
 
 }

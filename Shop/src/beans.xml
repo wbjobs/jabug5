@@ -94,9 +94,17 @@
 	</bean>	
 	<bean name="managerAction" class="com.cn.shop.action.ManagerAction">
 		<property name="orderService" ref="orderServiceTarget"></property>
-	</bean>	
+	</bean>
+
+	<!-- 注册令牌存储单例 -->
+	<bean id="registrationTokenStore" class="com.cn.shop.util.RegistrationTokenStore" />
+	<!-- 邮件发送器 -->
+	<bean id="emailSender" class="com.cn.shop.util.EmailAttachmentSender" />
+
 	<bean name="registerAction" class="com.cn.shop.action.RegisterAction">
 		<property name="userService" ref="userServiceTarget"></property>
+		<property name="tokenStore" ref="registrationTokenStore"></property>
+		<property name="emailSender" ref="emailSender"></property>
 	</bean>
 	
 	<!-- 2014.8.28 商品增删改查 -->
@@ -123,6 +131,7 @@
 	<tx:advice id="txAdvice" transaction-manager="txManager">
 	  <tx:attributes>
 	  <tx:method name="get*" read-only="true" />
+	  <tx:method name="find*" read-only="true" />
 	  <tx:method name="next*" propagation ="REQUIRED"/>
 	   <tx:method name="login*" propagation ="REQUIRED"/>
 	   <tx:method name="generate*" propagation ="REQUIRED"/>

@@ -163,8 +163,12 @@
             <result name="save">
               	/login.jsp
             </result>
-                  
-                   
+            <result name="confirm">
+              	/registrationsuccess.jsp
+            </result>
+            <result name="error">
+              	/userregister.jsp
+            </result>
         	</action>
         	
         	

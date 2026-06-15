@@ -32,10 +32,14 @@ public class UserServiceImpl  implements UserService  {
 	@Override
 	public void add(User user) {
 		// TODO Auto-generated method stub
-		
+
 		this.userDAO.save(user);
-		
+
 	}
-	
+
+	@Override
+	public User findByName(String name) {
+		return this.userDAO.findByName(name);
+	}
 
 }

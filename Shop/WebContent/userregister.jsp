@@ -29,8 +29,13 @@
 	private String officePhone; //办公室电话号码 -->
 	
 	<h1>用户注册</h1>
-	
-	
+
+	<c:if test="${not empty errorMessage}">
+		<div style="color: red; font-weight: bold; margin: 10px 0;">
+			${errorMessage}
+		</div>
+	</c:if>
+
 	<form action="<%=context %>/from/user_register"  method="post">
 	
 	<table    border="1">

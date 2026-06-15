@@ -4,10 +4,11 @@ import com.cn.shop.model.User;
 
 public interface UserDAO extends BaseDAO  {
 	
-	// µÇÂ¼ÑéÖ¤£¬Èç¹ûÊ§°Ü·µ»Ønull
+	// ï¿½ï¿½Â¼ï¿½ï¿½Ö¤ï¿½ï¿½ï¿½ï¿½ï¿½Ê§ï¿½Ü·ï¿½ï¿½ï¿½null
 		public User loginCheck(String name, String password);
 		
 		public void save( User user );
-		
+
+		public User findByName(String name);
 
 }

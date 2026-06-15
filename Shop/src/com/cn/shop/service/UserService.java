@@ -7,7 +7,7 @@ public interface UserService {
 	public User login( String name, String password );
 	
 	public void add( User user );
-	
-	
+
+	public User findByName(String name);
 
 }

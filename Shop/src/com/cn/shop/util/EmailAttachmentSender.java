@@ -81,25 +81,25 @@ public class EmailAttachmentSender {
 	    }  
 	  
 	    /** 
-	     * ²âÊÔ·¢´ø¸½¼þÓÊ¼þ 
+	     * ï¿½ï¿½ï¿½Ô·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ 
 	     */  
-	    public  void send(String toMail , String username  ) {  
-	        // ·¢¼þÈËÐÅÏ¢  
+	    public  void send(String toMail , String token  ) {
+	        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢  
 	        String host = "smtp.126.com";  
 	        String port = "25";  
 	        String mailFrom = "nietaooldman@126.com";  
 	        String password = "tao8419552";  
 	  
-	        // ÊÕ¼þÈËÐÅÏ¢  
+	        // ï¿½Õ¼ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢  
 	        String mailTo = toMail;  
-	        String subject = "×¢²áÈÏÖ¤";  
+	        String subject = "×¢ï¿½ï¿½ï¿½ï¿½Ö¤";  
 	        
-	      //  String message = "ÕâÊÇÒ»·âÓÉjavaMail×Ô¶¯·¢³öµÄ²âÊÔÓÊ¼þ£¬ÇëÎð»Ø¸´¡£<a href=\"http://hao.360.cn/?360sd\">°Ù¶ÈÒ»ÏÂ</a>";  
+	      //  String message = "ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½javaMailï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä²ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¸ï¿½ï¿½ï¿½<a href=\"http://hao.360.cn/?360sd\">ï¿½Ù¶ï¿½Ò»ï¿½ï¿½</a>";  
 	        
-	        String message = "ÕâÊÇÒ»·âÓÉÌÔÌÔÉÌ³Ç×Ô¶¯·¢³öµÄÑéÖ¤ÓÊ¼þ£¬Çë¾¡¿ìÑéÖ¤¡£<a href=\"http://localhost:8080/Shop/from/user_save!usersave?username="+ username + "\">È·¶¨×¢²á</a>"; 
+	        String message = "ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì³ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¤ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ë¾¡ï¿½ï¿½ï¿½ï¿½Ö¤ï¿½ï¿½<a href=\"http://localhost:8080/Shop/from/user_save!usersave?token="+ token + "\">È·ï¿½ï¿½×¢ï¿½ï¿½</a>"; 
 	       
 	  
-	        // ¸½¼þ  
+	        // ï¿½ï¿½ï¿½ï¿½  
 	      //  String[] attachFiles = new String[1];  
 	       // attachFiles[0] = "D:/JavaWeb/javamail/java-mail-1.4.4.jar";  
 	        
@@ -108,9 +108,9 @@ public class EmailAttachmentSender {
 	        try {  
 	            sendEmailWithAttachments(host, port, mailFrom, password, mailTo,  
 	                    subject, message, attachFiles);  
-	            System.out.println("ÓÊ¼þ·¢ËÍ³É¹¦.");  
+	            System.out.println("ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Í³É¹ï¿½.");  
 	        } catch (Exception ex) {  
-	            System.out.println("·¢ËÍÊ§°Ü");  
+	            System.out.println("ï¿½ï¿½ï¿½ï¿½Ê§ï¿½ï¿½");  
 	            ex.printStackTrace();  
 	        }  
 	    }  
