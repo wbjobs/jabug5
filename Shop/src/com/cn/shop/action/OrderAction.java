@@ -12,9 +12,8 @@ import com.cn.shop.model.User;
 import com.cn.shop.service.OrderService;
 import com.opensymphony.xwork2.ActionSupport;
 
-//订单Action
 public class OrderAction extends ActionSupport {
-	
+
 	private OrderService orderService;
 
 	public OrderService getOrderService() {
@@ -24,23 +23,22 @@ public class OrderAction extends ActionSupport {
 	public void setOrderService(OrderService orderService) {
 		this.orderService = orderService;
 	}
-	
+
 	private HttpServletRequest request ;
 
 	private HttpSession session ;
-	
-	
-	//订单主页
+
+
 	public String index( )
 	{
 		String ret = "";
-		
+
 		this.request = ServletActionContext.getRequest();
 
 		 this.session = this.request.getSession();
-		 
+
 		 User user = (User)this.session.getAttribute(Constants.SESSION_USER);
-			
+
 		 if( user == null )
 		 {
 			 ret ="login";
@@ -49,37 +47,36 @@ public class OrderAction extends ActionSupport {
 		 {
 			 ret ="order";
 		 }
-		
+
 		return ret;
 	}
-	
-	//提交订单
+
 	public String postOrder( )
 	{
-		
+
 		this.request = ServletActionContext.getRequest();
 
 		 this.session = this.request.getSession();
-		 
+
 		 User user = (User)this.session.getAttribute(Constants.SESSION_USER);
-		 
+
 		 Cart cart = ( Cart )this.session.getAttribute(Constants.SESSION_CART);
-		 
+
 		 Order order = new Order( );
-		 
+
 		 order.setUser(user);
-		 
+
 		 order.setItems( cart.getItems() );
-		 
+
 		 order.setStatus( Constants.ORDER_STATUS_POST );
-		 
-		 //调用业务层，产生新订单
-		 
+
 		 String orderNum = orderService.generateOrder(order);
-		 
+
+		 cart.clear();
+
 		 this.request.setAttribute(Constants.REQ_ORDER_NUMBER, orderNum );
-		 
-		
+
+
 		return "success";
 	}
 

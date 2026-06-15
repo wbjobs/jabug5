@@ -11,34 +11,33 @@ import com.cn.shop.model.User;
 import com.opensymphony.xwork2.ActionSupport;
 
 public class LoginOutAction extends ActionSupport {
-	
+
 	private HttpServletRequest request;
 
 	private HttpSession session;
-	
+
 	 private ServletContext application;
 
 	@Override
 	public String execute() throws Exception {
-		// TODO Auto-generated method stub
-		
+
 		this.request = ServletActionContext.getRequest();
 
 		this.session = this.request.getSession();
-		
+
 		User user = (User) this.session.getAttribute(Constants.SESSION_USER);
-		
-		System.out.println( user.getName() );
-		 
-		this.session.removeAttribute(Constants.SESSION_USER );
-		
+
+		if (user != null) {
+			System.out.println(user.getName());
+		}
+
+		// Clear all user-related session state
+		this.session.removeAttribute(Constants.SESSION_USER);
+		this.session.removeAttribute(Constants.SESSION_CART);
+
 		return "out";
-		
-		
-		
-		
 	}
-	 
-	 
+
+
 
 }
