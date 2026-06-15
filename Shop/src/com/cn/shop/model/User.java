@@ -4,31 +4,31 @@ import com.cn.shop.dto.UserDTO;
 
 
 
-/*ÓÃ»§*/
+/*ï¿½Ã»ï¿½*/
 
 public class User {
 	
-	private Long id; //Ö÷¼ü   Ö÷¼üºÍmanagerÖ÷¼üÎÊÌâ
+	private Long id; //ï¿½ï¿½ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½managerï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	
-	private String name; //ÓÃ»§Ãû
+	private String name; //ï¿½Ã»ï¿½ï¿½ï¿½
 	
-	private  int password; //ÃÜÂë
+	private  String password; //ï¿½ï¿½ï¿½ï¿½
 	
-	private String address; //µØÖ·
+	private String address; //ï¿½ï¿½Ö·
 	
-	private String postCode; //ÓÊ±à
+	private String postCode; //ï¿½Ê±ï¿½
 	
-	private String email; //emailµØÖ·
+	private String email; //emailï¿½ï¿½Ö·
 	
-	private String homePhone;// ¼ÒÍ¥µç»°ºÅÂë
+	private String homePhone;// ï¿½ï¿½Í¥ï¿½ç»°ï¿½ï¿½ï¿½ï¿½
 	
-	private String cellPhone; //ÊÖ»úºÅÂë
+	private String cellPhone; //ï¿½Ö»ï¿½ï¿½ï¿½ï¿½ï¿½
 	
-	private String officePhone; //°ì¹«ÊÒµç»°ºÅÂë
+	private String officePhone; //ï¿½ì¹«ï¿½Òµç»°ï¿½ï¿½ï¿½ï¿½
 	
 	/*
 	 * 
-	 * managerÎÊÌâ
+	 * managerï¿½ï¿½ï¿½ï¿½
 	 * private String type;
 	
 	private String workNo;*/
@@ -39,14 +39,14 @@ public class User {
 		// TODO Auto-generated constructor stub
 	}
 
-	//´«µİÓÃ»§ÃûºÍÃÜÂëµÄ¹¹Ôì·½·¨
-	public User(String name, int password) {
+	//ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¹ï¿½ï¿½ì·½ï¿½ï¿½
+	public User(String name, String password) {
 		super();
 		this.name = name;
 		this.password = password;
 	}
 	
-	//IdÉú³É²ßÂÔ ÓĞÎÊÌâ
+	//Idï¿½ï¿½ï¿½É²ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 
 	public Long getId() {
@@ -65,11 +65,11 @@ public class User {
 		this.name = name;
 	}
 
-	public int getPassword() {
+	public String getPassword() {
 		return password;
 	}
 
-	public void setPassword(int password) {
+	public void setPassword(String password) {
 		this.password = password;
 	}
 

@@ -15,9 +15,9 @@ public class UserDAOImpl  extends BaseDAOImpl implements UserDAO {
 		
 		List<User> list = this.getHibernateTemplate().find( hql, new String []{"throne212", "123" });*/
 		
-		String hql = "from com.cn.shop.model.User u where u.name = "+"'"+name +"'" + " " + "and u.password =" + " " + "'"+password +"'";
+		String hql = "from com.cn.shop.model.User u where u.name = ? and u.password = ?";
 		
-		List<User> list = this.getHibernateTemplate().find( hql);
+		List<User> list = this.getHibernateTemplate().find( hql, new Object[]{ name, password } );
 		
 		if( list != null && list.size() >0 )
 		{

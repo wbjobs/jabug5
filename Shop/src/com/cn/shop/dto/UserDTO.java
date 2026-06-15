@@ -1,28 +1,28 @@
 package com.cn.shop.dto;
 
 
-/*ÓÃ»§Êý¾Ý´«Êä²ã*/
+/*ï¿½Ã»ï¿½ï¿½ï¿½ï¿½Ý´ï¿½ï¿½ï¿½ï¿½*/
 
 public class UserDTO {
 
 	
-	private String name; //ÓÃ»§Ãû
+	private String name; //ï¿½Ã»ï¿½ï¿½ï¿½
 	
-	private  int password1; //ÃÜÂë
+	private  String password1; //ï¿½ï¿½ï¿½ï¿½
 	
-	private int password2; //È·¶¨ÃÜÂë
+	private String password2; //È·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	
-	private String address; //µØÖ·
+	private String address; //ï¿½ï¿½Ö·
 	
-	private String postCode; //ÓÊ±à
+	private String postCode; //ï¿½Ê±ï¿½
 	
-	private String email; //emailµØÖ·
+	private String email; //emailï¿½ï¿½Ö·
 	
-	private String homePhone;// ¼ÒÍ¥µç»°ºÅÂë
+	private String homePhone;// ï¿½ï¿½Í¥ï¿½ç»°ï¿½ï¿½ï¿½ï¿½
 	
-	private String cellPhone; //ÊÖ»úºÅÂë
+	private String cellPhone; //ï¿½Ö»ï¿½ï¿½ï¿½ï¿½ï¿½
 	
-	private String officePhone; //°ì¹«ÊÒµç»°ºÅÂë
+	private String officePhone; //ï¿½ì¹«ï¿½Òµç»°ï¿½ï¿½ï¿½ï¿½
 	
 	
 	private String rand;
@@ -45,19 +45,19 @@ public class UserDTO {
 		this.name = name;
 	}
 
-	public int getPassword1() {
+	public String getPassword1() {
 		return password1;
 	}
 
-	public void setPassword1(int password1) {
+	public void setPassword1(String password1) {
 		this.password1 = password1;
 	}
 
-	public int getPassword2() {
+	public String getPassword2() {
 		return password2;
 	}
 
-	public void setPassword2(int password2) {
+	public void setPassword2(String password2) {
 		this.password2 = password2;
 	}
 
