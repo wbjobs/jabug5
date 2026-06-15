@@ -25,9 +25,9 @@ public class UpLoadUtil {
 	    	  					BUFFER_SIZE);  
 	    	  			out = new BufferedOutputStream(new FileOutputStream(dst),  
 	    	  					BUFFER_SIZE);  
-	    	  			byte[] buffer = new byte[BUFFER_SIZE];  
-	    	  			while (in.read(buffer) > 0) {  
-	    	  				out.write(buffer);  
+	    	  			byte[] buffer = new byte[BUFFER_SIZE]; int len;  
+	    	  			while ((len = in.read(buffer)) != -1) {  
+	    	  				out.write(buffer, 0, len);  
 	    	  			}  
 	    	  		} finally {  
 	               if (null != in) {  
@@ -50,26 +50,26 @@ public class UpLoadUtil {
   
  
      public static String upload( File src ) {  
-          if (src  == null)  
+          if (src == null || src.length() == 0)  
               return ""; 
           
           String tempName = new Date().getTime() +  getExtention( src.getName() );
           
           
-          File imageFile = new File(ServletActionContext.getServletContext()  //µÃµ½Í¼Æ¬±£´æµÄÎ»ÖÃ(¸ù¾ÝrootÀ´µÃµ½Í¼Æ¬±£´æµÄÂ·¾¶ÔÚtomcatÏÂµÄ¸Ã¹¤³ÌÀï)  
+          File imageFile = new File(ServletActionContext.getServletContext()  //ï¿½Ãµï¿½Í¼Æ¬ï¿½ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½(ï¿½ï¿½ï¿½ï¿½rootï¿½ï¿½ï¿½Ãµï¿½Í¼Æ¬ï¿½ï¿½ï¿½ï¿½ï¿½Â·ï¿½ï¿½ï¿½ï¿½tomcatï¿½ÂµÄ¸Ã¹ï¿½ï¿½ï¿½ï¿½ï¿½)  
         
                       .getRealPath("UploadImages")     
                       + "/" + tempName );   
               
           System.out.println(imageFile.getAbsolutePath()  );
           
-          copy( src , imageFile);  //°ÑÍ¼Æ¬Ð´Èëµ½ÉÏÃæÉèÖÃµÄÂ·¾¶Àï  
+          copy( src , imageFile);  //ï¿½ï¿½Í¼Æ¬Ð´ï¿½ëµ½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ãµï¿½Â·ï¿½ï¿½ï¿½ï¿½  
           
-          //2014.9.2 ·µ»ØÎÄ¼þÃû
+          //2014.9.2 ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½
  
          // return  imageFile.getAbsolutePath() ;  
           
-          //ÐÞ¸Ä¿Í»§¶ËÏÔÊ¾Í¼Æ¬bug Ê¹ÓÃÏà¶ÔµØÖ·  Ö±½Ó·µ»ØÎÄ¼þÃû mysql´æ´¢µÄÎÄ¼þÃû
+          //ï¿½Þ¸Ä¿Í»ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾Í¼Æ¬bug Ê¹ï¿½ï¿½ï¿½ï¿½Ôµï¿½Ö·  Ö±ï¿½Ó·ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ mysqlï¿½æ´¢ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½
           
           return tempName ;
           

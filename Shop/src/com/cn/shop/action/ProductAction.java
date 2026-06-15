@@ -18,46 +18,46 @@ import com.opensymphony.xwork2.ActionSupport;
 import com.opensymphony.xwork2.ModelDriven;
 
 
-/*ºóÌ¨¶ÔÉÌÆ·µÄÔöÉ¾¸Ä²é2014.8.28*/
+/*ï¿½ï¿½Ì¨ï¿½ï¿½ï¿½ï¿½Æ·ï¿½ï¿½ï¿½ï¿½É¾ï¿½Ä²ï¿½2014.8.28*/
 public class ProductAction  extends ActionSupport  implements ModelDriven {
 	
-	//ÉÌÆ·service IOC
+	//ï¿½ï¿½Æ·service IOC
 	private ProductService productService;
 	
-	//bug  µ¥ÀýÄ£Ê½µ¼ÖÂ½ÓÊÜ²ÎÊýÑÓ³Ù  implements ModelDriven
+	//bug  ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½ï¿½Â½ï¿½ï¿½Ü²ï¿½ï¿½ï¿½ï¿½Ó³ï¿½  implements ModelDriven
 	
 	private ProductDTO productDTO = new ProductDTO( );
 	
 	private Product product ;
 
-	//ºóÌ¨ÉÌÆ·ä¯ÀÀ 2014.8.29
+	//ï¿½ï¿½Ì¨ï¿½ï¿½Æ·ï¿½ï¿½ï¿½ 2014.8.29
 	
-	//ÉÌÆ·Á´±í 
+	//ï¿½ï¿½Æ·ï¿½ï¿½ï¿½ï¿½ 
 	private List< Product > productlist;
 	
 	private HttpServletRequest request;
 	
 	private HttpServletResponse response;
 	
-	//Ìí¼Ó·ÖÒ³ 
+	//ï¿½ï¿½ï¿½Ó·ï¿½Ò³ 
 	 
 	private int page;
 		 
 	private int maxpage;
 	
-	//ÐÞ¸ÄÉÌÆ· 2014.8.29
+	//ï¿½Þ¸ï¿½ï¿½ï¿½Æ· 2014.8.29
 	
 	private Product updateproduct;
 	
 	private long productId;
 	
-	//½â¾öµ¥ÀýÄ£Ê½ bug
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½ bug
 	
-	/*private String name; //ÉÌÆ·Ãû³Æ
+	/*private String name; //ï¿½ï¿½Æ·ï¿½ï¿½ï¿½ï¿½
 	
-	private Double price; //¼Û¸ñ
+	private Double price; //ï¿½Û¸ï¿½
 	
-	private String description; //ÉÌÆ·ÃèÊö
+	private String description; //ï¿½ï¿½Æ·ï¿½ï¿½ï¿½ï¿½
 	
 	private File file;  //Í¼Æ¬
 
@@ -93,7 +93,7 @@ public class ProductAction  extends ActionSupport  implements ModelDriven {
 		this.file = file;
 	}*/
 		
-	/*µ¥ÀýÄ£Ê½bug*/
+	/*ï¿½ï¿½ï¿½ï¿½Ä£Ê½bug*/
 
 	public Product getUpdateproduct() {
 		return updateproduct;
@@ -166,7 +166,7 @@ public class ProductAction  extends ActionSupport  implements ModelDriven {
 	}
 	
 	
-	//ÉÌÆ·ä¯ÀÀ 2014.8.29
+	//ï¿½ï¿½Æ·ï¿½ï¿½ï¿½ 2014.8.29
 	public String productlist( )
 	{
 		this.request = ServletActionContext.getRequest();
@@ -192,7 +192,7 @@ public class ProductAction  extends ActionSupport  implements ModelDriven {
 		return"list";
 	}
 	
-	//ÐÞ¸Á
+	//ï¿½Þ¸ï¿½
 	public String updateProduct( )
 	{
 		
@@ -203,7 +203,7 @@ public class ProductAction  extends ActionSupport  implements ModelDriven {
 	}
 	
 	
-	// ±£´æÐÞ¸ÄÉÌÆ·
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Þ¸ï¿½ï¿½ï¿½Æ·
 	
 	public String saveProduct( )
 	{
@@ -211,7 +211,7 @@ public class ProductAction  extends ActionSupport  implements ModelDriven {
 		
 		String imagepath = UpLoadUtil.upload(productDTO.getFile() );
 		
-		updateproduct.setImageSrc(imagepath);
+		if (imagepath != null && !imagepath.isEmpty()) updateproduct.setImageSrc(imagepath);
 		
 		updateproduct.setName( productDTO.getName() );
 		
@@ -224,7 +224,7 @@ public class ProductAction  extends ActionSupport  implements ModelDriven {
 		return "save";
 	}
 	
-	//É¾³ýÉÌÆ·
+	//É¾ï¿½ï¿½ï¿½ï¿½Æ·
 	
 	public String deleteProduct( )
 	{
