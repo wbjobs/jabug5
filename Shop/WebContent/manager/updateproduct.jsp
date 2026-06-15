@@ -17,6 +17,7 @@ String context = request.getContextPath();
 </head>
 <body>
 	<form action="<%=context %>/manager/save" method="post" enctype="multipart/form-data">
+		<input type="hidden" name="productId" value="${updateproduct.id }">
     　　
     	<table border="1">
     	

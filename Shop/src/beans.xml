@@ -101,7 +101,7 @@
 	
 	<!-- 2014.8.28 商品增删改查 -->
 	
-	<bean name="productAction" class="com.cn.shop.action.ProductAction">
+	<bean name="productAction" class="com.cn.shop.action.ProductAction" scope="prototype">
 		<property name="productService" ref="productServiceTarget"></property>
 	</bean>	
 	
