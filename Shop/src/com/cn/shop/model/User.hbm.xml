@@ -14,7 +14,7 @@
 		<!-- 定义用户名字段 -->
 		<property name="name" unique="true" not-null="true"	length="32" column="name"/>
 		<!-- 定义密码字段 -->
-		<property name="password" not-null="true" length="16" column="password" />
+		<property name="password" type="string" not-null="true" length="16" column="password" />
 		<!-- 定义住址字段 -->
 		<property name="address" column="address"></property>
 		<!-- 定义email字段 -->

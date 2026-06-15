@@ -10,14 +10,10 @@ public class UserDAOImpl  extends BaseDAOImpl implements UserDAO {
 	@Override
 	public User loginCheck(String name, String password) {
 		// TODO Auto-generated method stub
-		
-		/*String hql = "from com.cn.shop.model.User u where u.name = ? and u.password = ? ";
-		
-		List<User> list = this.getHibernateTemplate().find( hql, new String []{"throne212", "123" });*/
-		
-		String hql = "from com.cn.shop.model.User u where u.name = "+"'"+name +"'" + " " + "and u.password =" + " " + "'"+password +"'";
-		
-		List<User> list = this.getHibernateTemplate().find( hql);
+
+		String hql = "from com.cn.shop.model.User u where u.name = ? and u.password = ?";
+
+		List<User> list = this.getHibernateTemplate().find(hql, new String[]{name, password});
 		
 		if( list != null && list.size() >0 )
 		{

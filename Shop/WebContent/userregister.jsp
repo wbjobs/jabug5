@@ -14,7 +14,7 @@
 	
 	private String name; //用户名
 	
-	private  int password; //密码
+	private  String password; //密码
 	
 	private String address; //地址
 	
