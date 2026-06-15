@@ -3,14 +3,24 @@ package com.cn.shop.dto;
 import java.io.File;
 
 public class ProductDTO {
-	
-	private String name; //商品名称
-	
-	private Double price; //价格
-	
-	private String description; //商品描述
-	
-	private File file;  //图片
+
+	private long productId; //鍟嗗搧ID
+
+	private String name; //鍟嗗搧鍚嶇О
+
+	private Double price; //浠锋牸
+
+	private String description; //鍟嗗搧鎻忚堪
+
+	private File file;  //鍥剧墖
+
+	public long getProductId() {
+		return productId;
+	}
+
+	public void setProductId(long productId) {
+		this.productId = productId;
+	}
 
 	public String getName() {
 		return name;
@@ -43,11 +53,5 @@ public class ProductDTO {
 	public void setFile(File file) {
 		this.file = file;
 	}
-	
-	
-	
-	
-	
-	
 
 }

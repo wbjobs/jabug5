@@ -204,23 +204,29 @@ public class ProductAction  extends ActionSupport  implements ModelDriven {
 	
 	
 	// 保存修改商品
-	
 	public String saveProduct( )
 	{
-		
-		
-		String imagepath = UpLoadUtil.upload(productDTO.getFile() );
-		
-		updateproduct.setImageSrc(imagepath);
-		
-		updateproduct.setName( productDTO.getName() );
-		
-		updateproduct.setPrice( productDTO.getPrice() );
-		
-		updateproduct.setDescription( productDTO.getDescription() );
-		
-		this.productService.UpdateProduct(updateproduct);
-		
+		// 根据表单提交的商品ID从数据库重新加载，不依赖成员变量跨请求传递
+		Product product = this.productService.getProduct(productDTO.getProductId());
+
+		if (product == null) {
+			return "save";
+		}
+
+		// 只有用户重新上传了图片才更新，否则保留原图
+		if (productDTO.getFile() != null) {
+			String imagepath = UpLoadUtil.upload(productDTO.getFile());
+			if (imagepath != null && !imagepath.isEmpty()) {
+				product.setImageSrc(imagepath);
+			}
+		}
+
+		product.setName(productDTO.getName());
+		product.setPrice(productDTO.getPrice());
+		product.setDescription(productDTO.getDescription());
+
+		this.productService.UpdateProduct(product);
+
 		return "save";
 	}
 	
