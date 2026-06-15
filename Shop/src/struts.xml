@@ -138,13 +138,24 @@
             <result name="order">
               	/order.jsp
             </result>
+            <result name="cart">
+              	/cart.jsp
+            </result>
             </action>
-            
+
            <action name="cart_post" class="orderAction" method="postOrder">
             <result name="success">
               	/success.jsp
-            </result>           
-                   
+            </result>
+            <result name="login">
+              	/login.jsp
+            </result>
+            <result name="error">
+              	/cart.jsp
+            </result>
+            <result name="cart">
+              	/cart.jsp
+            </result>
         	</action>
         	
         	<action name="user_register" class="registerAction" method="userRegister">

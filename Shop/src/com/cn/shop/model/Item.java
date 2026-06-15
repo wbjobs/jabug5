@@ -2,22 +2,22 @@ package com.cn.shop.model;
 
 public class Item {
 	
-	private Long id; //Ö÷¼ü
+	private Long id; //ï¿½ï¿½ï¿½ï¿½
 	
-	private Integer number; //ÉÌÆ·ÊýÁ¿
+	private Integer number; //ï¿½ï¿½Æ·ï¿½ï¿½ï¿½ï¿½
 	
-	private Product product; //ÉÌÆ·Àà
+	private Product product; //ï¿½ï¿½Æ·ï¿½ï¿½
 	
-	private Double cost; //×Ü¼Û
+	private Double cost; //ï¿½Ü¼ï¿½
 	
-	private Order order; //ËùÊô¶©µ¥
+	private Order order; //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 	public Item() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
 
-	//ÊýÁ¿ºÍ²úÆ·Àà±ð
+	//ï¿½ï¿½ï¿½ï¿½ï¿½Í²ï¿½Æ·ï¿½ï¿½ï¿½
 	public Item(Integer number, Product product) {
 		super();
 		this.number = number;
@@ -49,6 +49,9 @@ public class Item {
 	}
 
 	public Double getCost() {
+		if (this.cost != null) {
+			return this.cost;
+		}
 		return ( product.getPrice() * number );
 	}
 

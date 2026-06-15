@@ -61,6 +61,7 @@
 		</H1>
 		<P></P>
 		<form action="<%=context %>/from/cart_post!postOrder" method="post">
+				<input type="hidden" name="orderToken" value="${requestScope.orderToken}" />
 			<!-- <html:hidden property="method" value="postOrder" /> -->
 			<TABLE cellSpacing=0 cellPadding=0 width=500 align=center border=0>
 				<TBODY>
