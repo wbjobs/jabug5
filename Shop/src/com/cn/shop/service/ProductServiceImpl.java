@@ -32,7 +32,7 @@ public class ProductServiceImpl implements ProductService  {
 		return baseDAO.getAllEntity("Product");
 	}
 
-	//2014.8.28 ÉÌÆ·ÔöÉ¾¸Ä²é
+	//2014.8.28 ï¿½ï¿½Æ·ï¿½ï¿½É¾ï¿½Ä²ï¿½
 	@Override
 	public void addProduct(Product product) {
 		// TODO Auto-generated method stub
@@ -58,7 +58,7 @@ public class ProductServiceImpl implements ProductService  {
 		
 	}
 
-	//2014.8.29 ÊµÏÖ·ÖÒ³
+	//2014.8.29 Êµï¿½Ö·ï¿½Ò³
 	@Override
 	public List<Product> getByPage(int pageNo, int pageSize) {
 		// TODO Auto-generated method stub
@@ -88,14 +88,14 @@ public class ProductServiceImpl implements ProductService  {
 		return  maxpage;
 	}
 
-	//2014.8.31 ÊµÏÖÄ£ºý²éÑ¯
+	//2014.8.31 Êµï¿½ï¿½Ä£ï¿½ï¿½ï¿½ï¿½Ñ¯
 	
 	@Override
 	public List<Product> find(Map<String, String> keymap, int pageNo,
 			int pageSize) {
 		
 		
-		String hql = "from Product as p where ";
+		String hql = keymap.isEmpty() ? "from Product" : "from Product as p where ";
 		
 				 
 		 int num = 1;
@@ -126,13 +126,13 @@ public class ProductServiceImpl implements ProductService  {
 		
 	}
 	
-	//²éÑ¯µÄÊýÁ¿ 2014.8.31
+	//ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 2014.8.31
 
 	@Override
 	public int findnum(Map<String, String> keymap) {
 		// TODO Auto-generated method stub
 		
-		String hql = "from Product as p where ";
+		String hql = keymap.isEmpty() ? "from Product" : "from Product as p where ";
 		
 		 
 		 int num = 1;

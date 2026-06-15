@@ -80,22 +80,39 @@
 				<s:set name="page" value="#request['fpage']" />
 				
 				<s:set name="maxpage" value="#request['fmaxpage']" />
+
+				<s:url var="firstUrl" value="/from/find">
+					<s:param name="page" value="1"/>
+					<s:param name="keyword" value="keyword"/>
+				</s:url>
+				<s:url var="prevUrl" value="/from/find">
+					<s:param name="page" value="#page - 1"/>
+					<s:param name="keyword" value="keyword"/>
+				</s:url>
+				<s:url var="nextUrl" value="/from/find">
+					<s:param name="page" value="#page + 1"/>
+					<s:param name="keyword" value="keyword"/>
+				</s:url>
+				<s:url var="lastUrl" value="/from/find">
+					<s:param name="page" value="#maxpage"/>
+					<s:param name="keyword" value="keyword"/>
+				</s:url>
 					
 				<s:if test="#page==1">首页</s:if>
 	
-				<s:if test="#page>1 "><a href="<%=context %>/from/find?page=1"> 首页</a></s:if>
+				<s:if test="#page>1 "><a href="${firstUrl}"> 首页</a></s:if>
 					
 				<s:if test="#page == 1 ">上一页</s:if>
 					
-				<s:if test="#page>1 "><a href="<%=context %>/from/find?page=${page-1}"> 上一页</a></s:if>
+				<s:if test="#page>1 "><a href="${prevUrl}"> 上一页</a></s:if>
 					
 				<s:if test="#page ==#maxpage">下一页</s:if>
 					
-				<s:if test="#page< #maxpage "><a href="<%=context %>/from/find?page=${page + 1}"> 下一页</a></s:if>
+				<s:if test="#page< #maxpage "><a href="${nextUrl}"> 下一页</a></s:if>
 					
 				<s:if test="#page == #maxpage">末页</s:if>
 					
-				<s:if test="#page< #maxpage  "><a href="<%=context %>/from/find?page=${maxpage}">末页</a></s:if>
+				<s:if test="#page< #maxpage  "><a href="${lastUrl}">末页</a></s:if>
 					
 						
 			

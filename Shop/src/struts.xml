@@ -175,6 +175,9 @@
     
         	<!-- 商品搜索 -->
         	<action name="find" class="findAction" method="findproduct">
+            <result name="restart">
+              	/find.jsp
+            </result>
             <result name="success">
               	/findlist.jsp
             </result>
